@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}SupervisorLink - Home{% endblock %}
+{% block content %}
+<div class="p-5 mb-4 bg-light rounded-3">
+    <h1 class="display-6">Find a Final Year Project Supervisor</h1>
+    <p class="col-md-8 fs-5">
+        SupervisorLink helps students find a supervisor and a project idea for their final
+        year project. Staff list their areas of interest and suggest project ideas; students
+        browse staff profiles to find a good match.
+    </p>
+    <a class="btn btn-primary btn-lg" href="{{ url_for('main.browse') }}">Browse Staff Profiles</a>
+    <a class="btn btn-outline-secondary btn-lg" href="{{ url_for('auth.register') }}">I'm a Staff Member</a>
+</div>
+{% endblock %}

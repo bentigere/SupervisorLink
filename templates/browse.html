@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Browse Staff Profiles{% endblock %}
+{% block content %}
+<h2>Browse Staff Profiles</h2>
+<form method="GET" class="row g-2 mb-4">
+    <div class="col-auto">
+        <input type="text" name="q" class="form-control" placeholder="Search by name or area of interest" value="{{ query }}">
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Search</button>
+        <a href="{{ url_for('main.browse') }}" class="btn btn-outline-secondary">Clear</a>
+    </div>
+</form>
+
+{% if staff_members %}
+<div class="row">
+    {% for staff in staff_members %}
+    <div class="col-md-4 mb-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">{{ staff.display_name }}</h5>
+                <p class="card-text text-muted">
+                    {% for area in staff.areas %}
+                        <span class="badge bg-secondary">{{ area.name }}</span>
+                    {% else %}
+                        No areas of interest listed yet.
+                    {% endfor %}
+                </p>
+                <a href="{{ url_for('main.profile', staff_id=staff.id) }}" class="btn btn-sm btn-outline-primary">View Profile</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="text-muted">No staff profiles match your search.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Staff Registration{% endblock %}
+{% block content %}
+<h2>Staff Registration</h2>
+<form method="POST" class="col-md-6">
+    <div class="mb-3">
+        <label class="form-label">Title (optional)</label>
+        <input type="text" name="title" class="form-control" value="{{ title or '' }}" placeholder="e.g. Dr, Professor">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Full Name</label>
+        <input type="text" name="name" class="form-control" value="{{ name or '' }}" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" name="email" class="form-control" value="{{ email or '' }}" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input type="password" name="password" class="form-control" required minlength="6">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Confirm Password</label>
+        <input type="password" name="confirm_password" class="form-control" required minlength="6">
+    </div>
+    <button type="submit" class="btn btn-primary">Register</button>
+</form>
+{% endblock %}

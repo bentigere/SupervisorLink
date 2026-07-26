@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Add Area of Interest{% endblock %}
+{% block content %}
+<h2>Add Area of Interest</h2>
+<form method="POST" class="col-md-6">
+    <div class="mb-3">
+        <label class="form-label">Name</label>
+        <input type="text" name="name" class="form-control" value="{{ name or '' }}" placeholder="e.g. Data Analysis" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Description (optional)</label>
+        <textarea name="description" class="form-control" rows="3">{{ description or '' }}</textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a href="{{ url_for('staff.dashboard') }}" class="btn btn-outline-secondary">Cancel</a>
+</form>
+{% endblock %}

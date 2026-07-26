@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ staff.display_name }} - Profile{% endblock %}
+{% block content %}
+<h2>{{ staff.display_name }}</h2>
+{% if staff.bio %}<p>{{ staff.bio }}</p>{% endif %}
+
+<h4 class="mt-4">Areas of Interest</h4>
+{% if staff.areas %}
+<ul>
+    {% for area in staff.areas %}
+        <li><strong>{{ area.name }}</strong>{% if area.description %} — {{ area.description }}{% endif %}</li>
+    {% endfor %}
+</ul>
+{% else %}
+<p class="text-muted">No areas of interest listed yet.</p>
+{% endif %}
+
+<h4 class="mt-4">Suggested Project Ideas</h4>
+{% if staff.ideas %}
+<div class="row">
+    {% for idea in staff.ideas %}
+    <div class="col-md-6 mb-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">{{ idea.title }}</h5>
+                {% if idea.area %}<span class="badge bg-secondary mb-2">{{ idea.area.name }}</span>{% endif %}
+                <p class="card-text">{{ idea.description }}</p>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="text-muted">No project ideas suggested yet.</p>
+{% endif %}
+
+<a href="{{ url_for('main.browse') }}" class="btn btn-outline-secondary mt-3">Back to Browse</a>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Add Project Idea{% endblock %}
+{% block content %}
+<h2>Add Project Idea</h2>
+<form method="POST" class="col-md-6">
+    <div class="mb-3">
+        <label class="form-label">Title</label>
+        <input type="text" name="title" class="form-control" value="{{ title or '' }}" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Description</label>
+        <textarea name="description" class="form-control" rows="4" required>{{ description or '' }}</textarea>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Related Area of Interest (optional)</label>
+        <select name="area_id" class="form-select">
+            <option value="">— None —</option>
+            {% for area in areas %}
+                <option value="{{ area.id }}">{{ area.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a href="{{ url_for('staff.dashboard') }}" class="btn btn-outline-secondary">Cancel</a>
+</form>
+{% endblock %}
