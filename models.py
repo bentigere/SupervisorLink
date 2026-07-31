@@ -89,3 +89,4 @@ class AnonymousUser:
     is_authenticated = False
     id = None
     display_name = ""
+
