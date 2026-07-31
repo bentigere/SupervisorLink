@@ -127,3 +127,4 @@ class Response:
 
 def redirect(location, status="302 Found"):
     return Response(body="", status=status, headers=[("Location", location)])
+
