@@ -11,3 +11,4 @@ body {
 }
 
 /* Navbar spacing tweak - Ben Tigere */
+.navbar { padding: 12px; }
