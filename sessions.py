@@ -21,3 +21,4 @@ def create_session():
 
 def destroy_session(token):
     SESSION_STORE.pop(token, None)
+
