@@ -418,6 +418,6 @@ app = create_app()
 if __name__ == "__main__":
     from wsgiref.simple_server import make_server
 
-    with make_server("", 5000, app) as httpd:
-        print("SupervisorLink running at http://localhost:5000")
+    with make_server("", 5050, app) as httpd:
+        print("SupervisorLink running at http://localhost:5050")
         httpd.serve_forever()
