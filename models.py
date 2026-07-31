@@ -90,3 +90,4 @@ class AnonymousUser:
     id = None
     display_name = ""
 
+
