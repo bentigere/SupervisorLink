@@ -42,3 +42,4 @@ python3 -m unittest tests.test_app -v
 - `tests/` -- automated test suite (unittest + a small custom WSGI test client)
 
 ## Author
+Ben Tigere - UP2240530
