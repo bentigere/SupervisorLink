@@ -22,3 +22,4 @@ def create_session():
 def destroy_session(token):
     SESSION_STORE.pop(token, None)
 
+# In-memory server-side session store
