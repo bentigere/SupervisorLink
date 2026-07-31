@@ -150,3 +150,4 @@ def update_idea(conn, idea_id, title, description, area_id):
 def delete_idea(conn, idea_id):
     conn.execute("DELETE FROM project_ideas WHERE id = ?", (idea_id,))
     conn.commit()
+
