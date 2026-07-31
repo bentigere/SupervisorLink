@@ -151,3 +151,6 @@ def delete_idea(conn, idea_id):
     conn.execute("DELETE FROM project_ideas WHERE id = ?", (idea_id,))
     conn.commit()
 
+# Persistence layer - handles all sqlite3 access for 
+
+SupervisorLink
